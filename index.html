@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self';">
+  <title>番茄时钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 模式切换标签 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="focus">专注</button>
+      <button class="mode-tab" data-mode="shortBreak">短休息</button>
+      <button class="mode-tab" data-mode="longBreak">长休息</button>
+    </div>
+
+    <!-- 进度圆环 + 计时显示 -->
+    <div class="timer-wrapper">
+      <svg class="progress-ring" viewBox="0 0 300 300">
+        <circle class="ring-bg" cx="150" cy="150" r="130" />
+        <circle class="ring-progress" cx="150" cy="150" r="130" />
+      </svg>
+      <div class="timer-display">
+        <span id="minutes">25</span><span>:</span><span id="seconds">00</span>
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">开始</button>
+      <button id="resetBtn" class="btn btn-secondary">重置</button>
+    </div>
+
+    <!-- 番茄计数 -->
+    <div class="pomodoro-count">
+      <span id="pomodoroDone">0</span> / <span id="pomodoroTarget">4</span> 番茄
+    </div>
+
+    <!-- 任务列表 -->
+    <div class="task-section">
+      <div class="task-input-row">
+        <input type="text" id="taskInput" placeholder="添加任务..." />
+        <button id="addTaskBtn" class="btn btn-small">+</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+  </div>
+
+  <audio id="notificationSound" preload="auto"></audio>
+  <script src="renderer.js"></script>
+</body>
+</html>
